@@ -1,0 +1,121 @@
+/* Battle HUD animations & utilities */
+
+.font-pixel {
+  font-family: "Press Start 2P", monospace;
+}
+
+/* Slide-in from left for turn indicator */
+@keyframes hud-slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-1rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Slide-in from right for unit stats */
+@keyframes hud-slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(1rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Slide-in from bottom for action bar */
+@keyframes hud-slide-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* "YOUR TURN" pulse */
+@keyframes hud-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Golden focus ring glow for active action */
+@keyframes hud-focus-ring {
+  0%,
+  100% {
+    box-shadow: 0 0 4px 1px rgb(251 191 36 / 0.5);
+  }
+  50% {
+    box-shadow: 0 0 10px 3px rgb(251 191 36 / 0.8);
+  }
+}
+
+/* HP pip flash when taking damage */
+@keyframes hud-pip-flash {
+  0% {
+    background-color: rgb(239 68 68);
+  }
+  50% {
+    background-color: rgb(239 68 68 / 0.3);
+  }
+  100% {
+    background-color: rgb(239 68 68);
+  }
+}
+
+.animate-hud-slide-left {
+  animation: hud-slide-in-left 0.3s ease-out both;
+}
+
+.animate-hud-slide-right {
+  animation: hud-slide-in-right 0.3s ease-out both;
+}
+
+.animate-hud-slide-up {
+  animation: hud-slide-in-up 0.3s ease-out both;
+}
+
+.animate-hud-pulse {
+  animation: hud-pulse 1.5s ease-in-out infinite;
+}
+
+.animate-hud-focus-ring {
+  animation: hud-focus-ring 1.5s ease-in-out infinite;
+}
+
+.animate-hud-pip-flash {
+  animation: hud-pip-flash 0.6s ease-in-out 3;
+}
+
+/* HP pip base styles */
+.hp-pip {
+  width: 0.5rem;
+  height: 0.75rem;
+  border-radius: 1px;
+  transition: background-color 0.3s ease;
+}
+
+.hp-pip--filled {
+  background-color: rgb(34 197 94);
+}
+
+.hp-pip--empty {
+  background-color: rgb(55 65 81);
+}
+
+.hp-pip--critical {
+  background-color: rgb(239 68 68);
+  animation: hud-pip-flash 0.6s ease-in-out infinite;
+}

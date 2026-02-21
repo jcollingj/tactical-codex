@@ -1,0 +1,9 @@
+{
+  "$schema": "https://unpkg.com/knip@5/schema.json",
+  "entry": ["src/frontend.tsx"],
+  "project": ["src/**/*.{ts,tsx,css,html}", "test/**/*.ts"],
+  "paths": {
+    "@/*": ["src/*"]
+  },
+  "ignoreDependencies": ["tailwindcss", "tw-animate-css"]
+}
